@@ -1,36 +1,371 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Web App</title>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <title>QuickShip Brampton Booking</title>
+
   <style>
     * {
       box-sizing: border-box;
+    }
+
+    body {
       margin: 0;
-      padding: 0;
+      padding: 20px;
+      color: #1f2937;
+      background: #f4f6f8;
+      font-family: Arial, sans-serif;
     }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #ffffff;
+
+    main {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
     }
-    iframe {
-      position: fixed;
-      top: 0;
-      left: 0;
+
+    h1 {
+      margin-top: 0;
+      color: #17324d;
+    }
+
+    fieldset {
+      margin: 0 0 20px;
+      padding: 18px;
+      border: 1px solid #d7dee7;
+      border-radius: 12px;
+    }
+
+    legend {
+      padding: 0 8px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
       width: 100%;
-      height: 100dvh; /* Handles mobile Chrome address bar resizing cleanly */
-      border: none;
+      margin-top: 6px;
+      padding: 11px;
+      border: 1px solid #adb8c5;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 9px;
+      color: #ffffff;
+      background: #17324d;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    #message {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 8px;
+    }
+
+    #message.success {
+      display: block;
+      color: #166534;
+      background: #dcfce7;
+    }
+
+    #message.error {
+      display: block;
+      color: #991b1b;
+      background: #fee2e2;
+    }
+
+    @media (max-width: 620px) {
+      body {
+        padding: 10px;
+      }
+
+      main {
+        padding: 16px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
+
 <body>
-  <iframe 
-    src="https://script.google.com/macros/s/AKfycbxTtiy2HYBiVbe7VjMCYnbgGltlslDWzgwcNlm0WRB6kyIrguaWTS5kyfEh0R1TYnvwtQ/exec" 
-    allow="geolocation; microphone; camera; midi; encrypted-media"
-    sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation">
-  </iframe>
+  <main>
+    <h1>Brampton Shipping Booking</h1>
+
+    <form id="bookingForm">
+      <input type="hidden" name="location" value="Brampton">
+
+      <fieldset>
+        <legend>Booking information</legend>
+
+        <div class="grid">
+          <label>
+            Booking date
+            <input
+              id="dateBooking"
+              name="dateBooking"
+              type="date"
+              required
+            >
+          </label>
+
+          <label>
+            Booking time
+            <input
+              id="timeOfBooking"
+              name="timeOfBooking"
+              type="time"
+              required
+            >
+          </label>
+
+          <label>
+            Booking type
+            <select name="bookingType" required>
+              <option value="">Select…</option>
+              <option>Export From Canada</option>
+              <option>Import Into Canada</option>
+              <option>Domestic</option>
+            </select>
+          </label>
+
+          <label>
+            Booking person
+            <input
+              name="bookingPersonName"
+              type="text"
+              required
+            >
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Sender information</legend>
+
+        <div class="grid">
+          <label>
+            Sender name
+            <input name="senderName" type="text" required>
+          </label>
+
+          <label>
+            Sender phone
+            <input name="senderPhone" type="tel" required>
+          </label>
+
+          <label>
+            Sender email
+            <input name="senderEmail" type="email" required>
+          </label>
+
+          <label>
+            Sender PIN code
+            <input name="senderPinCode" type="text" required>
+          </label>
+        </div>
+
+        <label>
+          Sender address
+          <textarea name="senderAddress" required></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Receiver information</legend>
+
+        <div class="grid">
+          <label>
+            Receiver name
+            <input name="receiverName" type="text" required>
+          </label>
+
+          <label>
+            Receiver phone
+            <input name="receiverPhone" type="tel" required>
+          </label>
+
+          <label>
+            Receiver email
+            <input name="receiverEmail" type="email" required>
+          </label>
+
+          <label>
+            Receiver PIN code
+            <input name="receiverPinCode" type="text" required>
+          </label>
+        </div>
+
+        <label>
+          Receiver address
+          <textarea name="receiverAddress" required></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Shipment information</legend>
+
+        <div class="grid">
+          <label>
+            Number of boxes
+            <input
+              name="noOfBoxes"
+              type="number"
+              min="1"
+              required
+            >
+          </label>
+
+          <label>
+            Actual weight
+            <input
+              name="actualWeight"
+              type="number"
+              min="0.01"
+              step="0.01"
+              required
+            >
+          </label>
+        </div>
+
+        <label>
+          Dimensions and description
+          <textarea
+            name="boxDimension"
+            placeholder="Example: Box 1, 40 × 30 × 25 cm"
+            required
+          ></textarea>
+        </label>
+      </fieldset>
+
+      <button id="submitButton" type="submit">
+        Submit booking
+      </button>
+
+      <div id="message" role="status"></div>
+    </form>
+  </main>
+
+  <script>
+    // Replace this with your deployed Cloudflare Worker URL.
+    const WORKER_URL =
+      'https://quickship-brampton.your-account.workers.dev';
+
+    const form = document.getElementById('bookingForm');
+    const submitButton = document.getElementById('submitButton');
+    const message = document.getElementById('message');
+
+    function setCurrentDateAndTime() {
+      const now = new Date();
+
+      document.getElementById('dateBooking').value =
+        now.getFullYear() +
+        '-' +
+        String(now.getMonth() + 1).padStart(2, '0') +
+        '-' +
+        String(now.getDate()).padStart(2, '0');
+
+      document.getElementById('timeOfBooking').value =
+        String(now.getHours()).padStart(2, '0') +
+        ':' +
+        String(now.getMinutes()).padStart(2, '0');
+    }
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = type;
+    }
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Submitting…';
+      message.className = '';
+      message.textContent = '';
+
+      try {
+        const booking = Object.fromEntries(
+          new FormData(form).entries()
+        );
+
+        const response = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(booking)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+          throw new Error(
+            result.error || 'Unable to submit booking.'
+          );
+        }
+
+        showMessage(
+          'Booking submitted successfully. Reference: ' +
+            result.reference,
+          'success'
+        );
+
+        form.reset();
+        setCurrentDateAndTime();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (error) {
+        showMessage(error.message, 'error');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit booking';
+      }
+    });
+
+    setCurrentDateAndTime();
+  </script>
 </body>
 </html>

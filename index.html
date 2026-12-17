@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <base target="_top">
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Mississauga Shipping Booking Form</title>
     <style>
       :root {
         --navy: #17324d;
@@ -197,6 +199,11 @@
       .consent-row label { font-weight: 400; }
       .kyc-badge { display: inline-block; border-radius: 999px; padding: 3px 9px; color: #6a5200; background: #fff0a8; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
       .kyc-badge.submitted { color: #e4ffe9; background: #0d7b35; }
+      .kyc-document-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 7px; }
+      .kyc-document-link { color: #0b57d0; font-size: 0.78rem; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+      .kyc-document-panel { min-height: 48px; padding: 10px 11px; border: 1px solid #b8c5d1; border-radius: 9px; background: #f2f5f7; }
+      .kyc-document-panel .kyc-document-links { margin-top: 0; }
+      .kyc-empty { color: var(--muted); font-size: 0.86rem; }
       .hidden { display: none !important; }
 
       @media (max-width: 900px) {
@@ -222,22 +229,22 @@
   <body>
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand">Westwood Shipping Booking Form</div>
-        <div class="subtitle">Westwood customer booking and office processing</div>
+        <div class="brand">Mississauga Shipping Booking Form</div>
+        <div class="subtitle">Mississauga customer booking and office processing</div>
       </div>
     </header>
 
     <main class="page">
       <nav id="viewSwitch" class="view-switch" aria-label="Form view">
         <button id="customerTab" class="tab" type="button" onclick="showView('customer')">For Customer</button>
-        <button id="officeTab" class="tab" type="button" onclick="showView('office')">For Westwood Office</button>
+        <button id="officeTab" class="tab" type="button" onclick="showView('office')">For Mississauga Office</button>
       </nav>
 
       <section id="customerView">
         <div id="customerCard" class="card">
           <h1 class="section-heading">For Customer</h1>
           <div class="card-body">
-            <p class="intro">Enter the Westwood shipment information below. The Westwood office will complete the remaining processing fields.</p>
+            <p class="intro">Enter the Mississauga shipment information below. The Mississauga office will complete the remaining processing fields.</p>
             <form id="customerForm" enctype="multipart/form-data">
               <div class="grid">
                 <div class="field">
@@ -269,11 +276,11 @@
                     <option value="Manpreet">Manpreet</option>
                     <option value="Kashish">Kashish</option>
                     <option value="Sahib">Sahib</option>
-                    <option value="Others">Others</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
                 <div id="bookingPersonOtherField" class="field full hidden">
-                  <label class="required" for="bookingPersonOther">Other Booking Person Name</label>
+                  <label class="required" for="bookingPersonOther">Enter Booking Person Name</label>
                   <input id="bookingPersonOther" name="bookingPersonOther" maxlength="120" autocomplete="name">
                 </div>
 
@@ -289,6 +296,10 @@
                 <div class="field full">
                   <label class="required" for="shipperAddress">Sender Address</label>
                   <textarea id="shipperAddress" name="shipperAddress" maxlength="500" autocomplete="street-address" required></textarea>
+                </div>
+                <div class="field full">
+                  <label class="required" for="shipperPinCode">Sender PIN Code</label>
+                  <input id="shipperPinCode" name="shipperPinCode" type="text" maxlength="20" autocomplete="postal-code" required>
                 </div>
                 <div class="field full">
                   <label class="required" for="shipperEmail">Sender Email</label>
@@ -312,6 +323,10 @@
                 <div class="field full">
                   <label class="required" for="consigneeAddress">Receiver Address</label>
                   <textarea id="consigneeAddress" name="consigneeAddress" maxlength="500" required></textarea>
+                </div>
+                <div class="field full">
+                  <label class="required" for="consigneePinCode">Receiver PIN Code</label>
+                  <input id="consigneePinCode" name="consigneePinCode" type="text" maxlength="20" autocomplete="postal-code" required>
                 </div>
                 <div class="field full">
                   <label class="required" for="consigneeEmail">Receiver Email</label>
@@ -359,7 +374,7 @@
         <div id="customerSuccess" class="card success-panel" aria-live="polite">
           <div class="success-icon">✓</div>
           <h2>Booking submitted</h2>
-          <p>The Westwood office can now continue processing this booking.</p>
+          <p>The Mississauga office can now continue processing this booking.</p>
           <div id="customerReference" class="reference"></div>
           <p id="customerKycNotice"></p>
           <div><button class="secondary" type="button" onclick="resetCustomerForm()">Create another booking</button></div>
@@ -368,12 +383,12 @@
 
       <section id="officeView" class="hidden">
         <div id="officeLogin" class="card office-login">
-          <h1 class="section-heading">For Westwood Office</h1>
+          <h1 class="section-heading">For Mississauga Office</h1>
           <div class="card-body">
-            <p class="intro">Enter the private Westwood office password to view and process bookings.</p>
+            <p class="intro">Enter the private Mississauga office password to view and process bookings.</p>
             <form id="officeLoginForm">
               <div class="field">
-                <label class="required" for="officeAccessCode">Westwood office password</label>
+                <label class="required" for="officeAccessCode">Mississauga office password</label>
                 <input id="officeAccessCode" type="password" minlength="10" autocomplete="current-password" required>
               </div>
               <div class="actions"><button id="officeLoginButton" class="primary" type="submit">Open dashboard</button></div>
@@ -385,8 +400,8 @@
         <div id="officeWorkspace" class="hidden">
           <div class="dashboard-bar">
             <div>
-              <h1 id="dashboardTitle">Welcome, Westwood</h1>
-              <p id="dashboardSubtitle">Westwood booking dashboard</p>
+              <h1 id="dashboardTitle">Welcome, Mississauga</h1>
+              <p id="dashboardSubtitle">Mississauga booking dashboard</p>
             </div>
             <div class="dashboard-actions">
               <button type="button" onclick="loadOfficeQueue()">Refresh</button>
@@ -398,8 +413,8 @@
           <div id="summaryCards" class="summary-grid" aria-label="Booking summary"></div>
 
           <div class="dashboard-role">
-            <strong id="roleTitle">Role: Westwood Office</strong>
-            <span id="roleDescription">View and update Westwood bookings only.</span>
+            <strong id="roleTitle">Role: Mississauga Office</strong>
+            <span id="roleDescription">View and update Mississauga bookings only.</span>
           </div>
 
           <section class="filter-card" aria-label="Booking filters">
@@ -416,7 +431,7 @@
                 <label for="filterStatus">Status</label>
                 <select id="filterStatus">
                   <option value="ALL">All</option>
-                  <option value="Awaiting Westwood Office">Pending</option>
+                  <option value="Awaiting Mississauga Office">Pending</option>
                   <option value="Completed">Completed</option>
                 </select>
               </div>
@@ -492,10 +507,12 @@
                     <div class="field"><label>Sender Name</label><input id="readShipperName" readonly></div>
                     <div class="field"><label>Sender Phone</label><input id="readShipperPhone" readonly></div>
                     <div class="field full"><label>Sender Address</label><textarea id="readShipperAddress" readonly></textarea></div>
+                    <div class="field full"><label>Sender PIN Code</label><input id="readShipperPinCode" readonly></div>
                     <div class="field full"><label>Sender Email</label><input id="readShipperEmail" readonly></div>
                     <div class="field"><label>Receiver Name</label><input id="readConsigneeName" readonly></div>
                     <div class="field"><label>Receiver Phone</label><input id="readConsigneePhone" readonly></div>
                     <div class="field full"><label>Receiver Address</label><textarea id="readConsigneeAddress" readonly></textarea></div>
+                    <div class="field full"><label>Receiver PIN Code</label><input id="readConsigneePinCode" readonly></div>
                     <div class="field full"><label>Receiver Email</label><input id="readConsigneeEmail" readonly></div>
                     <div class="field"><label>No Of Boxes</label><input id="readNoOfBoxes" readonly></div>
                     <div class="field"><label>Actual Weight</label><input id="readActualWeight" readonly></div>
@@ -505,9 +522,11 @@
                     <div class="subhead">KYC status</div>
                     <div class="field"><label>Sender KYC</label><input id="readShipperKycStatus" readonly></div>
                     <div class="field"><label>Receiver KYC</label><input id="readConsigneeKycStatus" readonly></div>
+                    <div class="field full"><label>Sender KYC documents</label><div id="readShipperKycLinks" class="kyc-document-panel"></div></div>
+                    <div class="field full"><label>Receiver KYC documents</label><div id="readConsigneeKycLinks" class="kyc-document-panel"></div></div>
                     <div class="field full"><label>KYC email status</label><input id="readKycEmailStatus" readonly></div>
 
-                    <div class="subhead">For Westwood Office</div>
+                    <div class="subhead">For Mississauga Office</div>
                     <div class="field">
                       <label class="required" for="quickshipNo">Quickship No</label>
                       <input id="quickshipNo" name="quickshipNo" maxlength="120" required>
@@ -627,8 +646,13 @@
     </main>
 
     <script>
-      const INITIAL_VIEW = <?!= JSON.stringify(initialView) ?>;
-      const INITIAL_TOKEN = <?!= JSON.stringify(initialToken) ?>;
+      // Apps Script web app that saves to the Google Sheet. If you create a new
+      // deployment, paste its /exec URL here.
+      const API_URL = 'https://script.google.com/macros/s/AKfycbyiRXczywzShaK8N-PFLH2z3G2BQX7J6y5k7aJfIPH9n7_OsKOhLbQUa9vALqZvT74zHQ/exec';
+      const PAGE_PARAMS = new URLSearchParams(window.location.search);
+      const REQUESTED_VIEW = (PAGE_PARAMS.get('view') || '').toLowerCase();
+      const INITIAL_VIEW = ['office', 'kyc'].includes(REQUESTED_VIEW) ? REQUESTED_VIEW : 'customer';
+      const INITIAL_TOKEN = PAGE_PARAMS.get('token') || '';
       let officeAccessCode = '';
       let selectedRecordId = '';
       let officeRecords = [];
@@ -638,10 +662,10 @@
 
       document.addEventListener('DOMContentLoaded', () => {
         setCustomerDateTime();
-        byId('bookingPersonName').addEventListener('change', toggleOtherBookingPerson);
-        toggleOtherBookingPerson();
         updateShipmentDetails();
+        updateBookingPersonOther();
         byId('customerForm').addEventListener('submit', submitCustomerForm);
+        byId('bookingPersonName').addEventListener('change', updateBookingPersonOther);
         byId('officeLoginForm').addEventListener('submit', openOfficeQueue);
         byId('officeForm').addEventListener('submit', submitOfficeForm);
         byId('kycForm').addEventListener('submit', submitKycForm);
@@ -661,21 +685,63 @@
         if (INITIAL_VIEW === 'kyc') loadKycRequest();
       });
 
-      function callServer(method, ...args) {
-        return new Promise((resolve, reject) => {
-          const runner = google.script.run
-            .withSuccessHandler(resolve)
-            .withFailureHandler((error) => reject(new Error(error && error.message ? error.message : String(error))));
-          runner[method](...args);
-        });
+      // Every request goes to the Apps Script doPost endpoint without cookies,
+      // so it works no matter how many Google accounts the browser has.
+      async function callServer(method, ...args) {
+        let response;
+        try {
+          response = await fetch(API_URL, {
+            method: 'POST',
+            // text/plain keeps this a "simple" request, so no CORS preflight.
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ method, args }),
+            credentials: 'omit',
+            redirect: 'follow',
+          });
+        } catch (networkError) {
+          throw new Error('Could not reach the server. Check your internet connection and try again.');
+        }
+        let data;
+        try {
+          data = await response.json();
+        } catch (parseError) {
+          throw new Error('The server returned an unexpected response. Please try again or contact the Mississauga office.');
+        }
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || 'The request failed. Please try again.');
+        }
+        return data.result;
       }
 
-      function callServerWithForm(method, form) {
+      async function callServerWithForm(method, form) {
+        return callServer(method, await serializeForm(form));
+      }
+
+      async function serializeForm(form) {
+        const data = {};
+        for (const [name, value] of new FormData(form).entries()) {
+          if (value instanceof File) continue;
+          data[name] = value;
+        }
+        const fileInputs = [...form.querySelectorAll('input[type="file"][name]')];
+        for (const input of fileInputs) {
+          const file = input.files && input.files[0];
+          data[input.name] = file
+            ? { __file: true, name: file.name, mimeType: file.type, data: await readFileAsBase64(file) }
+            : null;
+        }
+        return data;
+      }
+
+      function readFileAsBase64(file) {
         return new Promise((resolve, reject) => {
-          const runner = google.script.run
-            .withSuccessHandler(resolve)
-            .withFailureHandler((error) => reject(new Error(error && error.message ? error.message : String(error))));
-          runner[method](form);
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = String(reader.result || '');
+            resolve(result.slice(result.indexOf(',') + 1));
+          };
+          reader.onerror = () => reject(new Error(`Could not read ${file.name}. Please choose the file again.`));
+          reader.readAsDataURL(file);
         });
       }
 
@@ -702,11 +768,13 @@
         return Object.fromEntries(new FormData(form).entries());
       }
 
-      function toggleOtherBookingPerson() {
-        const isOther = byId('bookingPersonName').value === 'Others';
-        byId('bookingPersonOtherField').classList.toggle('hidden', !isOther);
-        byId('bookingPersonOther').required = isOther;
-        if (!isOther) byId('bookingPersonOther').value = '';
+      function updateBookingPersonOther() {
+        const isOther = byId('bookingPersonName').value === 'Other';
+        const field = byId('bookingPersonOtherField');
+        const input = byId('bookingPersonOther');
+        field.classList.toggle('hidden', !isOther);
+        input.required = isOther;
+        if (!isOther) input.value = '';
       }
 
       function addShipmentDetail() {
@@ -768,7 +836,7 @@
           const result = await callServerWithForm('submitCustomerBooking', form);
           byId('customerReference').textContent = `${result.location} · SNo ${result.serialNumber} · Reference ${result.recordId}`;
           byId('customerKycNotice').textContent = result.kycWorkflowMessage ||
-            'KYC processing is complete. Contact the Westwood office if further documents are required.';
+            'KYC processing is complete. Contact the Mississauga office if further documents are required.';
           byId('customerCard').classList.add('hidden');
           byId('customerSuccess').classList.add('show');
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -784,7 +852,7 @@
         const shipmentItems = [...byId('shipmentDetailsList').querySelectorAll('.shipment-item')];
         shipmentItems.slice(1).forEach((item) => item.remove());
         updateShipmentDetails();
-        toggleOtherBookingPerson();
+        updateBookingPersonOther();
         setCustomerDateTime();
         byId('customerSuccess').classList.remove('show');
         byId('customerCard').classList.remove('hidden');
@@ -989,8 +1057,8 @@
             record.remarks || '—',
           ].forEach((value) => row.appendChild(createTableCell(value)));
 
-          row.appendChild(createKycCell(record.shipperKycStatus));
-          row.appendChild(createKycCell(record.consigneeKycStatus));
+          row.appendChild(createKycCell(record.shipperKycStatus, record.shipperKycLinks));
+          row.appendChild(createKycCell(record.consigneeKycStatus, record.consigneeKycLinks));
 
           const statusCell = document.createElement('td');
           const badge = document.createElement('span');
@@ -1018,14 +1086,55 @@
         return cell;
       }
 
-      function createKycCell(status) {
+      function createKycCell(status, links) {
         const cell = document.createElement('td');
         const badge = document.createElement('span');
         const normalized = status || 'Pending';
         badge.className = `kyc-badge${normalized === 'Submitted' ? ' submitted' : ''}`;
         badge.textContent = normalized;
         cell.appendChild(badge);
+        appendKycDocumentLinks(cell, links);
         return cell;
+      }
+
+      function parseKycLinks(value) {
+        return String(value || '')
+          .split(/[\n,]+/)
+          .map((part) => part.trim())
+          .filter((part) => /^https?:\/\//i.test(part));
+      }
+
+      function appendKycDocumentLinks(container, value, emptyMessage = '') {
+        const links = parseKycLinks(value);
+        if (!links.length) {
+          if (emptyMessage) {
+            const empty = document.createElement('span');
+            empty.className = 'kyc-empty';
+            empty.textContent = emptyMessage;
+            container.appendChild(empty);
+          }
+          return;
+        }
+
+        const list = document.createElement('div');
+        list.className = 'kyc-document-links';
+        links.forEach((url, index) => {
+          const link = document.createElement('a');
+          link.className = 'kyc-document-link';
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = `View document ${index + 1}`;
+          link.title = url;
+          list.appendChild(link);
+        });
+        container.appendChild(list);
+      }
+
+      function renderKycDocumentLinks(containerId, value) {
+        const container = byId(containerId);
+        container.innerHTML = '';
+        appendKycDocumentLinks(container, value, 'No KYC documents uploaded.');
       }
 
       function setTableLoading(message) {
@@ -1084,10 +1193,12 @@
           readShipperName: 'shipperName',
           readShipperPhone: 'shipperPhone',
           readShipperAddress: 'shipperAddress',
+          readShipperPinCode: 'shipperPinCode',
           readShipperEmail: 'shipperEmail',
           readConsigneeName: 'consigneeName',
           readConsigneePhone: 'consigneePhone',
           readConsigneeAddress: 'consigneeAddress',
+          readConsigneePinCode: 'consigneePinCode',
           readConsigneeEmail: 'consigneeEmail',
           readNoOfBoxes: 'noOfBoxes',
           readActualWeight: 'actualWeight',
@@ -1098,6 +1209,8 @@
         };
         Object.entries(readFields).forEach(([elementId, key]) => { byId(elementId).value = record[key] || ''; });
         byId('readShipmentDetails').value = formatShipmentDetails(record.shipmentDetails);
+        renderKycDocumentLinks('readShipperKycLinks', record.shipperKycLinks);
+        renderKycDocumentLinks('readConsigneeKycLinks', record.consigneeKycLinks);
 
         ['quickshipNo', 'chargeableWeight', 'totalWeight', 'actualDimension', 'amountCollected', 'modeOfPayment', 'typeOfShipment', 'serviceType', 'remarks']
           .forEach((key) => { byId(key).value = record[key] || ''; });
@@ -1129,7 +1242,7 @@
         setBusy(button, true, 'Saving…');
         try {
           const result = await callServer('saveOfficeFields', officeAccessCode, formObject(form));
-          setMessage('officeMessage', `Westwood office details saved. Status: ${result.status}.`, 'success');
+          setMessage('officeMessage', `Mississauga office details saved. Status: ${result.status}.`, 'success');
           byId('recordStatus').textContent = `Status: ${result.status}`;
           await loadOfficeQueue();
         } catch (error) {

@@ -1,371 +1,1154 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  >
+  <head>
+    <base target="_top">
+    <meta charset="utf-8">
+    <style>
+      :root {
+        --navy: #17324d;
+        --navy-2: #234b70;
+        --yellow: #fff200;
+        --page: #f3f6f9;
+        --card: #ffffff;
+        --line: #d6dee7;
+        --muted: #607183;
+        --success: #137333;
+        --danger: #b3261e;
+        --shadow: 0 14px 38px rgba(23, 50, 77, 0.12);
+      }
 
-  <title>QuickShip Brampton Booking</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 20px;
-      color: #1f2937;
-      background: #f4f6f8;
-      font-family: Arial, sans-serif;
-    }
-
-    main {
-      width: min(100%, 760px);
-      margin: 0 auto;
-      padding: 24px;
-      border-radius: 16px;
-      background: #ffffff;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-    }
-
-    h1 {
-      margin-top: 0;
-      color: #17324d;
-    }
-
-    fieldset {
-      margin: 0 0 20px;
-      padding: 18px;
-      border: 1px solid #d7dee7;
-      border-radius: 12px;
-    }
-
-    legend {
-      padding: 0 8px;
-      font-weight: 700;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    label {
-      display: block;
-      font-weight: 700;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      margin-top: 6px;
-      padding: 11px;
-      border: 1px solid #adb8c5;
-      border-radius: 8px;
-      font: inherit;
-    }
-
-    textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    button {
-      width: 100%;
-      padding: 13px;
-      border: 0;
-      border-radius: 9px;
-      color: #ffffff;
-      background: #17324d;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      cursor: wait;
-      opacity: 0.65;
-    }
-
-    #message {
-      display: none;
-      margin-top: 18px;
-      padding: 14px;
-      border-radius: 8px;
-    }
-
-    #message.success {
-      display: block;
-      color: #166534;
-      background: #dcfce7;
-    }
-
-    #message.error {
-      display: block;
-      color: #991b1b;
-      background: #fee2e2;
-    }
-
-    @media (max-width: 620px) {
+      * { box-sizing: border-box; }
       body {
-        padding: 10px;
+        margin: 0;
+        min-height: 100vh;
+        color: var(--navy);
+        background: var(--page);
+        font: 16px/1.45 Arial, Helvetica, sans-serif;
       }
-
-      main {
-        padding: 16px;
+      button, input, select, textarea { font: inherit; }
+      button { cursor: pointer; }
+      .topbar {
+        background:#ff9500;
+        color: #4a4444;
+        padding: 18px 24px;
       }
-
-      .grid {
-        grid-template-columns: 1fr;
+      .topbar-inner, .page { max-width: 100%; margin: 0 auto; }
+      .brand { font-size: 1.22rem; font-weight: 800; letter-spacing: 0.01em; }
+      .subtitle { margin-top: 3px; color: #494545; font-size: 0.9rem; }
+      .page { padding: 28px 20px 52px; }
+      .view-switch {
+        display: flex;
+        gap: 8px;
+        width: fit-content;
+        margin: 0 0 20px;
+        padding: 5px;
+        background: #e4eaf0;
+        border-radius: 12px;
       }
-    }
-  </style>
-</head>
-
-<body>
-  <main>
-    <h1>Brampton Shipping Booking</h1>
-
-    <form id="bookingForm">
-      <input type="hidden" name="location" value="Brampton">
-
-      <fieldset>
-        <legend>Booking information</legend>
-
-        <div class="grid">
-          <label>
-            Booking date
-            <input
-              id="dateBooking"
-              name="dateBooking"
-              type="date"
-              required
-            >
-          </label>
-
-          <label>
-            Booking time
-            <input
-              id="timeOfBooking"
-              name="timeOfBooking"
-              type="time"
-              required
-            >
-          </label>
-
-          <label>
-            Booking type
-            <select name="bookingType" required>
-              <option value="">Select…</option>
-              <option>Export From Canada</option>
-              <option>Import Into Canada</option>
-              <option>Domestic</option>
-            </select>
-          </label>
-
-          <label>
-            Booking person
-            <input
-              name="bookingPersonName"
-              type="text"
-              required
-            >
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Sender information</legend>
-
-        <div class="grid">
-          <label>
-            Sender name
-            <input name="senderName" type="text" required>
-          </label>
-
-          <label>
-            Sender phone
-            <input name="senderPhone" type="tel" required>
-          </label>
-
-          <label>
-            Sender email
-            <input name="senderEmail" type="email" required>
-          </label>
-
-          <label>
-            Sender PIN code
-            <input name="senderPinCode" type="text" required>
-          </label>
-        </div>
-
-        <label>
-          Sender address
-          <textarea name="senderAddress" required></textarea>
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Receiver information</legend>
-
-        <div class="grid">
-          <label>
-            Receiver name
-            <input name="receiverName" type="text" required>
-          </label>
-
-          <label>
-            Receiver phone
-            <input name="receiverPhone" type="tel" required>
-          </label>
-
-          <label>
-            Receiver email
-            <input name="receiverEmail" type="email" required>
-          </label>
-
-          <label>
-            Receiver PIN code
-            <input name="receiverPinCode" type="text" required>
-          </label>
-        </div>
-
-        <label>
-          Receiver address
-          <textarea name="receiverAddress" required></textarea>
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Shipment information</legend>
-
-        <div class="grid">
-          <label>
-            Number of boxes
-            <input
-              name="noOfBoxes"
-              type="number"
-              min="1"
-              required
-            >
-          </label>
-
-          <label>
-            Actual weight
-            <input
-              name="actualWeight"
-              type="number"
-              min="0.01"
-              step="0.01"
-              required
-            >
-          </label>
-        </div>
-
-        <label>
-          Dimensions and description
-          <textarea
-            name="boxDimension"
-            placeholder="Example: Box 1, 40 × 30 × 25 cm"
-            required
-          ></textarea>
-        </label>
-      </fieldset>
-
-      <button id="submitButton" type="submit">
-        Submit booking
-      </button>
-
-      <div id="message" role="status"></div>
-    </form>
-  </main>
-
-  <script>
-    // Replace this with your deployed Cloudflare Worker URL.
-    const WORKER_URL =
-      'https://quickship-brampton.your-account.workers.dev';
-
-    const form = document.getElementById('bookingForm');
-    const submitButton = document.getElementById('submitButton');
-    const message = document.getElementById('message');
-
-    function setCurrentDateAndTime() {
-      const now = new Date();
-
-      document.getElementById('dateBooking').value =
-        now.getFullYear() +
-        '-' +
-        String(now.getMonth() + 1).padStart(2, '0') +
-        '-' +
-        String(now.getDate()).padStart(2, '0');
-
-      document.getElementById('timeOfBooking').value =
-        String(now.getHours()).padStart(2, '0') +
-        ':' +
-        String(now.getMinutes()).padStart(2, '0');
-    }
-
-    function showMessage(text, type) {
-      message.textContent = text;
-      message.className = type;
-    }
-
-    form.addEventListener('submit', async function (event) {
-      event.preventDefault();
-
-      if (!form.reportValidity()) {
-        return;
+      .tab {
+        border: 0;
+        border-radius: 9px;
+        padding: 9px 16px;
+        color: var(--navy);
+        background: transparent;
+        font-weight: 700;
       }
+      .tab.active { background: #fff; box-shadow: 0 2px 8px rgba(23, 50, 77, 0.13); }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .section-heading {
+        margin: 0;
+        padding: 13px 18px;
+        color: #111;
+        background: #ff9500;
+        font-size: 1.08rem;
+        font-weight: 800;
+      }
+      .card-body { padding: 22px; }
+      .intro { margin: 0 0 18px; color: var(--muted); }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+      .field { display: flex; flex-direction: column; gap: 6px; }
+      .field.full { grid-column: 1 / -1; }
+      label { font-size: 0.9rem; font-weight: 700; }
+      .required::after { content: ' *'; color: var(--danger); }
+      input, select, textarea {
+        width: 100%;
+        border: 1px solid #b8c5d1;
+        border-radius: 9px;
+        padding: 10px 11px;
+        color: #15283a;
+        background: #fff;
+        outline: none;
+      }
+      textarea { min-height: 82px; resize: vertical; }
+      input:focus, select:focus, textarea:focus {
+        border-color: var(--navy-2);
+        box-shadow: 0 0 0 3px rgba(35, 75, 112, 0.13);
+      }
+      input[readonly], textarea[readonly] { background: #f2f5f7; color: #425466; }
+      .subhead {
+        grid-column: 1 / -1;
+        margin: 6px 0 -3px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 800;
+      }
+      .shipment-list { grid-column: 1 / -1; display: grid; gap: 14px; }
+      .shipment-item { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; }
+      .shipment-item-heading { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; }
+      .remove-shipment { border: 0; border-radius: 8px; padding: 7px 10px; color: #fff; background: var(--danger); font-weight: 700; }
+      .add-shipment { grid-column: 1 / -1; justify-self: start; border: 1px solid var(--navy); border-radius: 9px; padding: 9px 14px; color: var(--navy); background: #fff; font-weight: 800; }
+      .optional-note { color: var(--muted); font-size: 0.82rem; }
+      .actions { display: flex; gap: 10px; align-items: center; margin-top: 22px; }
+      .primary, .secondary {
+        border: 0;
+        border-radius: 10px;
+        padding: 11px 18px;
+        font-weight: 800;
+      }
+      .primary { background: var(--navy); color: #fff; }
+      .primary:hover { background: var(--navy-2); }
+      .secondary { color: var(--navy); background: #e8eef4; }
+      button:disabled { cursor: wait; opacity: 0.65; }
+      .message { display: none; margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; }
+      .message.show { display: block; }
+      .message.success { color: var(--success); background: #e8f5eb; border: 1px solid #a8d5b3; }
+      .message.error { color: var(--danger); background: #fceceb; border: 1px solid #efb3af; }
+      .success-panel { display: none; text-align: center; padding: 36px 24px; }
+      .success-panel.show { display: block; }
+      .success-icon {
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        color: #fff;
+        background: var(--success);
+        font-size: 1.7rem;
+      }
+      .reference {
+        display: inline-block;
+        margin: 8px 0 18px;
+        padding: 8px 13px;
+        border-radius: 8px;
+        background: #edf2f6;
+        font: 700 1rem Consolas, monospace;
+      }
+      .office-login { max-width: 520px; }
+      body.office-mode { background: var(--page); }
+      body.modal-open { overflow: hidden; }
+      body.office-mode .topbar { background: #ff9500; }
+      body.office-mode .subtitle { color: #494545; }
+      body.office-mode .page { max-width: 1640px; }
+      body.office-mode .view-switch { background: #e4eaf0; }
+      body.office-mode .tab { color: var(--navy); }
+      body.office-mode .tab.active { color: var(--navy); }
+      .dashboard-bar { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 16px; color: var(--navy); }
+      .dashboard-bar h1 { margin: 0; font-size: 1.7rem; }
+      .dashboard-bar p { margin: 3px 0 0; color: var(--muted); }
+      .dashboard-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .dashboard-actions button { border: 0; border-radius: 9px; padding: 10px 14px; color: #fff; background: #102b4b; font-weight: 800; }
+      .dashboard-actions .logout-button { background: #b42318; }
+      .dashboard-actions .logout-button:hover { background: #8f1d14; }
+      .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 14px; }
+      .summary-card { min-height: 84px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--navy); background: #fff; box-shadow: var(--shadow); }
+      .summary-label { font-size: 0.9rem; color: var(--muted); }
+      .summary-value { margin-top: 3px; font-size: 1.55rem; font-weight: 800; }
+      .dashboard-role { margin-bottom: 14px; padding: 15px 18px; border-radius: 12px; background: #fff; color: var(--navy); }
+      .dashboard-role strong { display: block; margin-bottom: 2px; }
+      .dashboard-role span { color: var(--muted); font-size: 0.9rem; }
+      .filter-card { margin-bottom: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--navy); background: #fff; box-shadow: var(--shadow); }
+      .filter-grid { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 12px; align-items: end; }
+      .filter-card label { color: var(--navy); }
+      .filter-card input, .filter-card select { border-color: #b8c5d1; color: #15283a; background: #fff; }
+      .filter-actions { display: flex; gap: 8px; align-items: end; }
+      .filter-actions button { min-height: 43px; border: 0; border-radius: 9px; padding: 9px 14px; color: #fff; background: #102b4b; font-weight: 800; }
+      .table-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 0 0 8px; color: var(--navy); }
+      .table-heading h2 { margin: 0; font-size: 1.15rem; }
+      .table-heading span { color: var(--muted); font-size: 0.88rem; }
+      .table-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+      .table-wrap { overflow: auto; max-height: 64vh; background: #fff; }
+      .bookings-table { width: 100%; min-width: 2500px; border-collapse: collapse; color: var(--navy); font-size: 0.86rem; }
+      .bookings-table th { position: sticky; top: 0; z-index: 1; padding: 11px 10px; text-align: left; white-space: nowrap; color: #111; background: #ff9500; }
+      .bookings-table td { padding: 11px 10px; border-top: 1px solid var(--line); vertical-align: middle; }
+      .bookings-table tbody tr:nth-child(even) { background: #f7f9fb; }
+      .bookings-table tbody tr:hover { background: #edf2f6; }
+      .bookings-table .empty-row td { padding: 30px; text-align: center; color: var(--muted); }
+      .status-badge { display: inline-block; border-radius: 999px; padding: 3px 9px; color: #6a5200; background: #fff0a8; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+      .status-badge.complete { color: #e4ffe9; background: #0d7b35; }
+      .edit-button { border: 0; border-radius: 8px; padding: 7px 12px; color: #fff; background: #102b4b; font-weight: 800; }
+      .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 18px; background: rgba(3, 16, 31, 0.72); }
+      .modal-panel { position: relative; width: min(980px, 100%); max-height: calc(100vh - 36px); overflow: auto; border-radius: 16px; background: #fff; box-shadow: 0 26px 80px rgba(0, 0, 0, 0.32); }
+      .modal-close { position: sticky; top: 10px; z-index: 3; float: right; margin: 10px 10px -48px 0; width: 38px; height: 38px; border: 0; border-radius: 50%; color: #fff; background: #102b4b; font-size: 1.3rem; font-weight: 800; }
+      .record-loading { padding: 70px 24px; color: var(--muted); text-align: center; }
+      .record-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+      .kyc-card { max-width: 760px; margin: 0 auto; }
+      .kyc-summary { margin: 0 0 18px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #f7f9fb; }
+      .kyc-summary strong { color: var(--navy); }
+      .file-help { color: var(--muted); font-size: 0.82rem; }
+      .consent-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; }
+      .consent-row input { width: auto; margin-top: 4px; }
+      .consent-row label { font-weight: 400; }
+      .kyc-badge { display: inline-block; border-radius: 999px; padding: 3px 9px; color: #6a5200; background: #fff0a8; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+      .kyc-badge.submitted { color: #e4ffe9; background: #0d7b35; }
+      .hidden { display: none !important; }
 
-      submitButton.disabled = true;
-      submitButton.textContent = 'Submitting…';
-      message.className = '';
-      message.textContent = '';
+      @media (max-width: 900px) {
+        .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 620px) {
+        .grid { grid-template-columns: 1fr; }
+        .field.full, .subhead { grid-column: auto; }
+        .shipment-list, .shipment-item-heading, .add-shipment { grid-column: auto; }
+        .shipment-item { grid-template-columns: 1fr; }
+        .page { padding: 18px 12px 36px; }
+        .card-body { padding: 17px; }
+        .view-switch { width: 100%; }
+        .tab { flex: 1; }
+        .dashboard-bar { align-items: flex-start; }
+        .dashboard-bar h1 { font-size: 1.35rem; }
+        .filter-grid { grid-template-columns: 1fr; }
+        .modal { padding: 0; }
+        .modal-panel { min-height: 100vh; max-height: 100vh; border-radius: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">Westwood Shipping Booking Form</div>
+        <div class="subtitle">Westwood customer booking and office processing</div>
+      </div>
+    </header>
 
-      try {
-        const booking = Object.fromEntries(
-          new FormData(form).entries()
-        );
+    <main class="page">
+      <nav id="viewSwitch" class="view-switch" aria-label="Form view">
+        <button id="customerTab" class="tab" type="button" onclick="showView('customer')">For Customer</button>
+        <button id="officeTab" class="tab" type="button" onclick="showView('office')">For Westwood Office</button>
+      </nav>
 
-        const response = await fetch(WORKER_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(booking)
+      <section id="customerView">
+        <div id="customerCard" class="card">
+          <h1 class="section-heading">For Customer</h1>
+          <div class="card-body">
+            <p class="intro">Enter the Westwood shipment information below. The Westwood office will complete the remaining processing fields.</p>
+            <form id="customerForm" enctype="multipart/form-data">
+              <div class="grid">
+                <div class="field">
+                  <label class="required" for="dateBooking">Date Booking</label>
+                  <input id="dateBooking" name="dateBooking" type="date" required>
+                </div>
+                <div class="field">
+                  <label class="required" for="timeOfBooking">Time Of Booking</label>
+                  <input id="timeOfBooking" name="timeOfBooking" type="time" required>
+                </div>
+
+                <div class="field">
+                  <label class="required" for="bookingType">Booking Type</label>
+                  <select id="bookingType" name="bookingType" required>
+                    <option value="">Select…</option>
+                    <option value="Export From Canada">Export From Canada</option>
+                    <option value="Import Into Canada">Import Into Canada</option>
+                    <option value="Domestic">Domestic</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="required" for="bookingPersonName">Booking Person Name</label>
+                  <select id="bookingPersonName" name="bookingPersonName" required>
+                    <option value="">Select…</option>
+                    <option value="Harvinder">Harvinder</option>
+                    <option value="Grish">Grish</option>
+                    <option value="Pooja">Pooja</option>
+                    <option value="Manpreet">Manpreet</option>
+                    <option value="Kashish">Kashish</option>
+                    <option value="Sahib">Sahib</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+                <div id="bookingPersonOtherField" class="field full hidden">
+                  <label class="required" for="bookingPersonOther">Other Booking Person Name</label>
+                  <input id="bookingPersonOther" name="bookingPersonOther" maxlength="120" autocomplete="name">
+                </div>
+
+                <div class="subhead">Sender details</div>
+                <div class="field">
+                  <label class="required" for="shipperName">Sender Name</label>
+                  <input id="shipperName" name="shipperName" maxlength="120" required>
+                </div>
+                <div class="field">
+                  <label class="required" for="shipperPhone">Sender Phone</label>
+                  <input id="shipperPhone" name="shipperPhone" type="tel" maxlength="30" autocomplete="tel" required>
+                </div>
+                <div class="field full">
+                  <label class="required" for="shipperAddress">Sender Address</label>
+                  <textarea id="shipperAddress" name="shipperAddress" maxlength="500" autocomplete="street-address" required></textarea>
+                </div>
+                <div class="field full">
+                  <label class="required" for="shipperEmail">Sender Email</label>
+                  <input id="shipperEmail" name="shipperEmail" type="email" maxlength="180" autocomplete="email" required>
+                </div>
+                <div class="field full">
+                  <label for="senderKycDocument">Sender KYC Document (Optional)</label>
+                  <input id="senderKycDocument" name="senderKycDocument" type="file" accept="application/pdf,image/jpeg,image/png">
+                  <span class="optional-note">Upload one combined PDF, JPG, or PNG up to 5 MB, or leave blank to send a secure upload link by email.</span>
+                </div>
+
+                <div class="subhead">Receiver details</div>
+                <div class="field">
+                  <label class="required" for="consigneeName">Receiver Name</label>
+                  <input id="consigneeName" name="consigneeName" maxlength="120" required>
+                </div>
+                <div class="field">
+                  <label class="required" for="consigneePhone">Receiver Phone</label>
+                  <input id="consigneePhone" name="consigneePhone" type="tel" maxlength="30" required>
+                </div>
+                <div class="field full">
+                  <label class="required" for="consigneeAddress">Receiver Address</label>
+                  <textarea id="consigneeAddress" name="consigneeAddress" maxlength="500" required></textarea>
+                </div>
+                <div class="field full">
+                  <label class="required" for="consigneeEmail">Receiver Email</label>
+                  <input id="consigneeEmail" name="consigneeEmail" type="email" maxlength="180" required>
+                </div>
+                <div class="field full">
+                  <label for="receiverKycDocument">Receiver KYC Document (Optional)</label>
+                  <input id="receiverKycDocument" name="receiverKycDocument" type="file" accept="application/pdf,image/jpeg,image/png">
+                  <span class="optional-note">Upload one combined PDF, JPG, or PNG up to 5 MB, or leave blank to send a secure upload link by email.</span>
+                </div>
+
+                <div class="subhead">Shipment details</div>
+                <input id="shipmentDetailsJson" name="shipmentDetailsJson" type="hidden">
+                <div id="shipmentDetailsList" class="shipment-list">
+                  <section class="shipment-item">
+                    <div class="shipment-item-heading">
+                      <span>Shipment 1</span>
+                      <button class="remove-shipment hidden" type="button" onclick="removeShipmentDetail(this)">Remove</button>
+                    </div>
+                    <div class="field">
+                      <label class="required">No Of Boxes</label>
+                      <input class="shipment-boxes" type="number" min="1" step="1" required>
+                    </div>
+                    <div class="field">
+                      <label class="required">Actual Weight</label>
+                      <input class="shipment-weight" type="number" min="0.01" step="0.01" placeholder="e.g. 12.5" required>
+                    </div>
+                    <div class="field full">
+                      <label class="required">Per Box Dimension & Description</label>
+                      <textarea class="shipment-dimension" maxlength="500" placeholder="e.g. Box 1, 40 × 30 × 25 = 120Kg" required></textarea>
+                    </div>
+                  </section>
+                </div>
+                <button class="add-shipment" type="button" onclick="addShipmentDetail()">+ Add Another Shipment</button>
+              </div>
+
+              <div class="actions">
+                <button id="customerSubmit" class="primary" type="submit">Submit booking</button>
+              </div>
+              <div id="customerMessage" class="message" role="alert"></div>
+            </form>
+          </div>
+        </div>
+
+        <div id="customerSuccess" class="card success-panel" aria-live="polite">
+          <div class="success-icon">✓</div>
+          <h2>Booking submitted</h2>
+          <p>The Westwood office can now continue processing this booking.</p>
+          <div id="customerReference" class="reference"></div>
+          <p id="customerKycNotice"></p>
+          <div><button class="secondary" type="button" onclick="resetCustomerForm()">Create another booking</button></div>
+        </div>
+      </section>
+
+      <section id="officeView" class="hidden">
+        <div id="officeLogin" class="card office-login">
+          <h1 class="section-heading">For Westwood Office</h1>
+          <div class="card-body">
+            <p class="intro">Enter the private Westwood office password to view and process bookings.</p>
+            <form id="officeLoginForm">
+              <div class="field">
+                <label class="required" for="officeAccessCode">Westwood office password</label>
+                <input id="officeAccessCode" type="password" minlength="10" autocomplete="current-password" required>
+              </div>
+              <div class="actions"><button id="officeLoginButton" class="primary" type="submit">Open dashboard</button></div>
+              <div id="officeLoginMessage" class="message" role="alert"></div>
+            </form>
+          </div>
+        </div>
+
+        <div id="officeWorkspace" class="hidden">
+          <div class="dashboard-bar">
+            <div>
+              <h1 id="dashboardTitle">Welcome, Westwood</h1>
+              <p id="dashboardSubtitle">Westwood booking dashboard</p>
+            </div>
+            <div class="dashboard-actions">
+              <button type="button" onclick="loadOfficeQueue()">Refresh</button>
+              <button type="button" onclick="showView('customer')">+ New Entry</button>
+              <button class="logout-button" type="button" onclick="logoutOffice()">Logout</button>
+            </div>
+          </div>
+
+          <div id="summaryCards" class="summary-grid" aria-label="Booking summary"></div>
+
+          <div class="dashboard-role">
+            <strong id="roleTitle">Role: Westwood Office</strong>
+            <span id="roleDescription">View and update Westwood bookings only.</span>
+          </div>
+
+          <section class="filter-card" aria-label="Booking filters">
+            <div class="filter-grid">
+              <div class="field">
+                <label for="filterBookingDate">Booking Date</label>
+                <input id="filterBookingDate" type="date">
+              </div>
+              <div class="field">
+                <label for="queueSearch">Search</label>
+                <input id="queueSearch" type="search" placeholder="SNo, reference, name, Quickship…">
+              </div>
+              <div class="field">
+                <label for="filterStatus">Status</label>
+                <select id="filterStatus">
+                  <option value="ALL">All</option>
+                  <option value="Awaiting Westwood Office">Pending</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <div class="filter-actions">
+                <button type="button" onclick="clearOfficeFilters()">Clear Filters</button>
+              </div>
+            </div>
+            <div id="queueMessage" class="message" role="alert"></div>
+          </section>
+
+          <div class="table-heading">
+            <h2>All Bookings</h2>
+            <span id="recordCount">0 records</span>
+          </div>
+          <section class="table-card">
+            <div class="table-wrap">
+              <table class="bookings-table">
+                <thead>
+                  <tr>
+                    <th>SNo</th>
+                    <th>Location</th>
+                    <th>Booking Date</th>
+                    <th>Booking Type</th>
+                    <th>Booking Person</th>
+                    <th>Sender</th>
+                    <th>Receiver</th>
+                    <th>Boxes</th>
+                    <th>Actual Weight</th>
+                    <th>Quickship No</th>
+                    <th>Chargeable Weight</th>
+                    <th>Total Weight</th>
+                    <th>Actual Dimension</th>
+                    <th>Amount Collected</th>
+                    <th>Payment</th>
+                    <th>Shipment Type</th>
+                    <th>Service</th>
+                    <th>Remarks</th>
+                    <th>Sender KYC</th>
+                    <th>Receiver KYC</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="officeTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div id="recordModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle">
+          <section class="modal-panel">
+            <button class="modal-close" type="button" aria-label="Close booking editor" onclick="closeRecordModal()">×</button>
+            <div id="recordLoading" class="record-loading">Loading booking…</div>
+            <div id="recordEditor" class="hidden">
+              <h2 id="recordModalTitle" class="section-heading">Booking details</h2>
+              <div class="card-body">
+                <div class="record-meta">
+                  <span id="recordSerial"></span>
+                  <span id="recordIdText"></span>
+                  <span id="recordStatus"></span>
+                </div>
+
+                <form id="officeForm">
+                  <input id="officeRecordId" name="recordId" type="hidden">
+                  <div class="grid">
+                    <div class="subhead">Customer information (read only)</div>
+                    <div class="field full"><label>Location</label><input id="readLocation" readonly></div>
+                    <div class="field"><label>Date Booking</label><input id="readDateBooking" readonly></div>
+                    <div class="field"><label>Time Of Booking</label><input id="readTimeOfBooking" readonly></div>
+                    <div class="field full"><label>Booking Person Name</label><input id="readBookingPersonName" readonly></div>
+                    <div class="field full"><label>Booking Type</label><input id="readBookingType" readonly></div>
+                    <div class="field"><label>Sender Name</label><input id="readShipperName" readonly></div>
+                    <div class="field"><label>Sender Phone</label><input id="readShipperPhone" readonly></div>
+                    <div class="field full"><label>Sender Address</label><textarea id="readShipperAddress" readonly></textarea></div>
+                    <div class="field full"><label>Sender Email</label><input id="readShipperEmail" readonly></div>
+                    <div class="field"><label>Receiver Name</label><input id="readConsigneeName" readonly></div>
+                    <div class="field"><label>Receiver Phone</label><input id="readConsigneePhone" readonly></div>
+                    <div class="field full"><label>Receiver Address</label><textarea id="readConsigneeAddress" readonly></textarea></div>
+                    <div class="field full"><label>Receiver Email</label><input id="readConsigneeEmail" readonly></div>
+                    <div class="field"><label>No Of Boxes</label><input id="readNoOfBoxes" readonly></div>
+                    <div class="field"><label>Actual Weight</label><input id="readActualWeight" readonly></div>
+                    <div class="field full"><label>Per Box Dimension & Description</label><textarea id="readBoxDimension" readonly></textarea></div>
+                    <div class="field full"><label>All Shipment Details</label><textarea id="readShipmentDetails" readonly></textarea></div>
+
+                    <div class="subhead">KYC status</div>
+                    <div class="field"><label>Sender KYC</label><input id="readShipperKycStatus" readonly></div>
+                    <div class="field"><label>Receiver KYC</label><input id="readConsigneeKycStatus" readonly></div>
+                    <div class="field full"><label>KYC email status</label><input id="readKycEmailStatus" readonly></div>
+
+                    <div class="subhead">For Westwood Office</div>
+                    <div class="field">
+                      <label class="required" for="quickshipNo">Quickship No</label>
+                      <input id="quickshipNo" name="quickshipNo" maxlength="120" required>
+                    </div>
+                    <div class="field">
+                      <label class="required" for="chargeableWeight">Chargeable Weight</label>
+                      <input id="chargeableWeight" name="chargeableWeight" type="number" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="field">
+                      <label class="required" for="totalWeight">Total Weight</label>
+                      <input id="totalWeight" name="totalWeight" type="number" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="field">
+                      <label class="required" for="actualDimension">Actual Dimension</label>
+                      <input id="actualDimension" name="actualDimension" maxlength="300" placeholder="e.g. 40 × 30 × 25 cm" required>
+                    </div>
+                    <div class="field">
+                      <label class="required" for="amountCollected">Amount Collected</label>
+                      <input id="amountCollected" name="amountCollected" type="number" min="0" step="0.01" required>
+                    </div>
+                    <div class="field">
+                      <label class="required" for="modeOfPayment">Mode of payment</label>
+                      <input id="modeOfPayment" name="modeOfPayment" maxlength="120" placeholder="e.g. Cash, card, e-transfer" required>
+                    </div>
+                    <div class="field">
+                      <label class="required" for="typeOfShipment">Type Of Shipment</label>
+                      <select id="typeOfShipment" name="typeOfShipment" required>
+                        <option value="">Select…</option>
+                        <option value="Domestic">Domestic</option>
+                        <option value="International">International</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label class="required" for="serviceType">Service Type</label>
+                      <select id="serviceType" name="serviceType" required>
+                        <option value="">Select…</option>
+                        <option value="Self">Self</option>
+                        <option value="Purolator">Purolator</option>
+                        <option value="GSL">GSL</option>
+                        <option value="UniUni">UniUni</option>
+                        <option value="Wiseway">Wiseway</option>
+                        <option value="AJ Worldwide">AJ Worldwide</option>
+                        <option value="Lancer">Lancer</option>
+                      </select>
+                    </div>
+                    <div class="field full">
+                      <label class="required" for="remarks">Remarks</label>
+                      <select id="remarks" name="remarks" required>
+                        <option value="">Select…</option>
+                        <option value="Wrong Booking">Wrong Booking</option>
+                        <option value="Wrong Entry">Wrong Entry</option>
+                        <option value="Completed">Completed</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="actions">
+                    <button id="officeSave" class="primary" type="submit">Save office details</button>
+                    <button class="secondary" type="button" onclick="closeRecordModal()">Cancel</button>
+                  </div>
+                  <div id="officeMessage" class="message" role="alert"></div>
+                </form>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="kycView" class="hidden">
+        <div class="card kyc-card">
+          <h1 class="section-heading">Secure KYC Document Upload</h1>
+          <div class="card-body">
+            <div id="kycLoading" class="record-loading">Validating your secure link…</div>
+
+            <div id="kycContent" class="hidden">
+              <div class="kyc-summary">
+                <div><strong>Booking reference:</strong> <span id="kycRecordId"></span></div>
+                <div><strong>Submitting for:</strong> <span id="kycPartyLabel"></span></div>
+                <div><strong>Link expires:</strong> <span id="kycExpiresAt"></span></div>
+              </div>
+
+              <p class="intro">Upload clear and complete documents. This private link allows one submission only.</p>
+              <form id="kycForm">
+                <input id="kycToken" name="kycToken" type="hidden">
+                <div class="grid">
+                  <div class="field full">
+                    <label class="required" for="governmentId">Government ID</label>
+                    <input id="governmentId" name="governmentId" type="file" accept="application/pdf,image/jpeg,image/png" required>
+                    <span class="file-help">PDF, JPG, or PNG; maximum 5 MB.</span>
+                  </div>
+                  <div class="field full">
+                    <label class="required" for="addressProof">Address Proof</label>
+                    <input id="addressProof" name="addressProof" type="file" accept="application/pdf,image/jpeg,image/png" required>
+                    <span class="file-help">PDF, JPG, or PNG; maximum 5 MB.</span>
+                  </div>
+                </div>
+                <div class="consent-row">
+                  <input id="kycConsent" name="consent" type="checkbox" value="yes" required>
+                  <label class="required" for="kycConsent">I confirm that I am authorized to submit these documents and consent to their use for shipment verification.</label>
+                </div>
+                <div class="actions">
+                  <button id="kycSubmit" class="primary" type="submit">Submit KYC documents</button>
+                </div>
+                <div id="kycMessage" class="message" role="alert"></div>
+              </form>
+            </div>
+
+            <div id="kycSuccess" class="success-panel" aria-live="polite">
+              <div class="success-icon">✓</div>
+              <h2>KYC documents submitted</h2>
+              <p>Your documents were securely received for booking <strong id="kycSuccessReference"></strong>.</p>
+              <p>You may now close this page.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const INITIAL_VIEW = <?!= JSON.stringify(initialView) ?>;
+      const INITIAL_TOKEN = <?!= JSON.stringify(initialToken) ?>;
+      let officeAccessCode = '';
+      let selectedRecordId = '';
+      let officeRecords = [];
+      let searchTimer = null;
+
+      const byId = (id) => document.getElementById(id);
+
+      document.addEventListener('DOMContentLoaded', () => {
+        setCustomerDateTime();
+        byId('bookingPersonName').addEventListener('change', toggleOtherBookingPerson);
+        toggleOtherBookingPerson();
+        updateShipmentDetails();
+        byId('customerForm').addEventListener('submit', submitCustomerForm);
+        byId('officeLoginForm').addEventListener('submit', openOfficeQueue);
+        byId('officeForm').addEventListener('submit', submitOfficeForm);
+        byId('kycForm').addEventListener('submit', submitKycForm);
+        byId('queueSearch').addEventListener('input', () => {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(applyOfficeFilters, 150);
         });
+        byId('filterBookingDate').addEventListener('change', applyOfficeFilters);
+        byId('filterStatus').addEventListener('change', applyOfficeFilters);
+        byId('recordModal').addEventListener('click', (event) => {
+          if (event.target === byId('recordModal')) closeRecordModal();
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') closeRecordModal();
+        });
+        showView(INITIAL_VIEW);
+        if (INITIAL_VIEW === 'kyc') loadKycRequest();
+      });
 
-        const result = await response.json();
+      function callServer(method, ...args) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler((error) => reject(new Error(error && error.message ? error.message : String(error))));
+          runner[method](...args);
+        });
+      }
 
-        if (!response.ok || !result.ok) {
-          throw new Error(
-            result.error || 'Unable to submit booking.'
-          );
+      function callServerWithForm(method, form) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler((error) => reject(new Error(error && error.message ? error.message : String(error))));
+          runner[method](form);
+        });
+      }
+
+      function showView(view) {
+        const office = view === 'office';
+        const kyc = view === 'kyc';
+        byId('customerView').classList.toggle('hidden', office || kyc);
+        byId('officeView').classList.toggle('hidden', !office);
+        byId('kycView').classList.toggle('hidden', !kyc);
+        byId('viewSwitch').classList.toggle('hidden', kyc);
+        byId('customerTab').classList.toggle('active', !office && !kyc);
+        byId('officeTab').classList.toggle('active', office);
+        document.body.classList.toggle('office-mode', office);
+      }
+
+      function setCustomerDateTime() {
+        const now = new Date();
+        const pad = (number) => String(number).padStart(2, '0');
+        byId('dateBooking').value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+        byId('timeOfBooking').value = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      }
+
+      function formObject(form) {
+        return Object.fromEntries(new FormData(form).entries());
+      }
+
+      function toggleOtherBookingPerson() {
+        const isOther = byId('bookingPersonName').value === 'Others';
+        byId('bookingPersonOtherField').classList.toggle('hidden', !isOther);
+        byId('bookingPersonOther').required = isOther;
+        if (!isOther) byId('bookingPersonOther').value = '';
+      }
+
+      function addShipmentDetail() {
+        const list = byId('shipmentDetailsList');
+        if (list.querySelectorAll('.shipment-item').length >= 20) {
+          setMessage('customerMessage', 'A maximum of 20 shipment entries is allowed.', 'error');
+          return;
+        }
+        const item = list.querySelector('.shipment-item').cloneNode(true);
+        item.querySelectorAll('input, textarea').forEach((field) => { field.value = ''; });
+        list.appendChild(item);
+        updateShipmentDetails();
+        item.querySelector('.shipment-boxes').focus();
+      }
+
+      function removeShipmentDetail(button) {
+        const list = byId('shipmentDetailsList');
+        if (list.querySelectorAll('.shipment-item').length <= 1) return;
+        button.closest('.shipment-item').remove();
+        updateShipmentDetails();
+      }
+
+      function updateShipmentDetails() {
+        const items = [...byId('shipmentDetailsList').querySelectorAll('.shipment-item')];
+        items.forEach((item, index) => {
+          item.querySelector('.shipment-item-heading span').textContent = `Shipment ${index + 1}`;
+          item.querySelector('.remove-shipment').classList.toggle('hidden', items.length === 1);
+        });
+      }
+
+      function collectShipmentDetails() {
+        return [...byId('shipmentDetailsList').querySelectorAll('.shipment-item')].map((item) => ({
+          noOfBoxes: item.querySelector('.shipment-boxes').value,
+          actualWeight: item.querySelector('.shipment-weight').value,
+          boxDimension: item.querySelector('.shipment-dimension').value.trim(),
+        }));
+      }
+
+      async function submitCustomerForm(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        byId('shipmentDetailsJson').value = JSON.stringify(collectShipmentDetails());
+        const button = byId('customerSubmit');
+        setMessage('customerMessage', '', '');
+
+        const directFiles = [
+          byId('senderKycDocument').files[0],
+          byId('receiverKycDocument').files[0],
+        ];
+        const oversized = directFiles.find((file) => file && file.size > 5 * 1024 * 1024);
+        if (oversized) {
+          setMessage('customerMessage', `${oversized.name} is larger than 5 MB.`, 'error');
+          return;
         }
 
-        showMessage(
-          'Booking submitted successfully. Reference: ' +
-            result.reference,
-          'success'
-        );
-
-        form.reset();
-        setCurrentDateAndTime();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } catch (error) {
-        showMessage(error.message, 'error');
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = 'Submit booking';
+        setBusy(button, true, 'Submitting…');
+        try {
+          const result = await callServerWithForm('submitCustomerBooking', form);
+          byId('customerReference').textContent = `${result.location} · SNo ${result.serialNumber} · Reference ${result.recordId}`;
+          byId('customerKycNotice').textContent = result.kycWorkflowMessage ||
+            'KYC processing is complete. Contact the Westwood office if further documents are required.';
+          byId('customerCard').classList.add('hidden');
+          byId('customerSuccess').classList.add('show');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (error) {
+          setMessage('customerMessage', error.message, 'error');
+        } finally {
+          setBusy(button, false, 'Submit booking');
+        }
       }
-    });
 
-    setCurrentDateAndTime();
-  </script>
-</body>
+      function resetCustomerForm() {
+        byId('customerForm').reset();
+        const shipmentItems = [...byId('shipmentDetailsList').querySelectorAll('.shipment-item')];
+        shipmentItems.slice(1).forEach((item) => item.remove());
+        updateShipmentDetails();
+        toggleOtherBookingPerson();
+        setCustomerDateTime();
+        byId('customerSuccess').classList.remove('show');
+        byId('customerCard').classList.remove('hidden');
+        byId('customerKycNotice').textContent = '';
+        setMessage('customerMessage', '', '');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      async function loadKycRequest() {
+        byId('kycToken').value = INITIAL_TOKEN;
+        setMessage('kycMessage', '', '');
+        if (!INITIAL_TOKEN) {
+          byId('kycLoading').textContent = 'This KYC upload link is invalid.';
+          return;
+        }
+        try {
+          const request = await callServer('getKycRequest', INITIAL_TOKEN);
+          byId('kycRecordId').textContent = request.recordId;
+          byId('kycPartyLabel').textContent = request.partyLabel;
+          byId('kycExpiresAt').textContent = request.expiresAt;
+          byId('kycLoading').classList.add('hidden');
+          byId('kycContent').classList.remove('hidden');
+        } catch (error) {
+          byId('kycLoading').textContent = error.message;
+        }
+      }
+
+      async function submitKycForm(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const button = byId('kycSubmit');
+        setMessage('kycMessage', '', '');
+
+        const files = [byId('governmentId').files[0], byId('addressProof').files[0]];
+        const oversized = files.find((file) => file && file.size > 5 * 1024 * 1024);
+        if (oversized) {
+          setMessage('kycMessage', `${oversized.name} is larger than 5 MB.`, 'error');
+          return;
+        }
+
+        setBusy(button, true, 'Uploading…');
+        try {
+          const result = await callServerWithForm('submitKycDocuments', form);
+          byId('kycSuccessReference').textContent = result.recordId;
+          byId('kycContent').classList.add('hidden');
+          byId('kycSuccess').classList.add('show');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (error) {
+          setMessage('kycMessage', error.message, 'error');
+        } finally {
+          setBusy(button, false, 'Submit KYC documents');
+        }
+      }
+
+      async function openOfficeQueue(event) {
+        event.preventDefault();
+        const code = byId('officeAccessCode').value.trim();
+        const button = byId('officeLoginButton');
+        setMessage('officeLoginMessage', '', '');
+        setBusy(button, true, 'Checking…');
+        try {
+          officeAccessCode = code;
+          await loadOfficeQueue(true);
+          byId('officeLogin').classList.add('hidden');
+          byId('officeWorkspace').classList.remove('hidden');
+        } catch (error) {
+          officeAccessCode = '';
+          setMessage('officeLoginMessage', error.message, 'error');
+        } finally {
+          setBusy(button, false, 'Open dashboard');
+        }
+      }
+
+      function logoutOffice() {
+        clearTimeout(searchTimer);
+        officeAccessCode = '';
+        selectedRecordId = '';
+        officeRecords = [];
+
+        closeRecordModal();
+        byId('officeLoginForm').reset();
+        byId('officeForm').reset();
+        byId('filterBookingDate').value = '';
+        byId('queueSearch').value = '';
+        byId('filterStatus').value = 'ALL';
+        byId('summaryCards').innerHTML = '';
+        byId('recordCount').textContent = '0 of 0 records';
+        setTableLoading('Sign in to view bookings.');
+        setMessage('queueMessage', '', '');
+        setMessage('officeMessage', '', '');
+        setMessage('officeLoginMessage', '', '');
+        byId('officeWorkspace').classList.add('hidden');
+        byId('officeLogin').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        byId('officeAccessCode').focus();
+      }
+
+      async function loadOfficeQueue(propagateError = false) {
+        setTableLoading('Loading bookings…');
+        setMessage('queueMessage', '', '');
+        try {
+          officeRecords = await callServer('getOfficeRecords', officeAccessCode);
+          renderSummary(officeRecords);
+          applyOfficeFilters();
+        } catch (error) {
+          officeRecords = [];
+          setTableLoading('Unable to load bookings.');
+          setMessage('queueMessage', error.message, 'error');
+          if (propagateError) throw error;
+        }
+      }
+
+      function renderSummary(records) {
+        const container = byId('summaryCards');
+        const completed = records.filter((record) => record.status === 'Completed').length;
+        const cards = [
+          { label: 'Total', value: records.length },
+          { label: 'Pending', value: records.length - completed },
+          { label: 'Completed', value: completed },
+        ];
+        container.innerHTML = '';
+        cards.forEach((card) => {
+          const item = document.createElement('div');
+          item.className = 'summary-card';
+          const label = document.createElement('div');
+          label.className = 'summary-label';
+          label.textContent = card.label;
+          const value = document.createElement('div');
+          value.className = 'summary-value';
+          value.textContent = card.value;
+          item.append(label, value);
+          container.appendChild(item);
+        });
+      }
+
+      function applyOfficeFilters() {
+        const query = byId('queueSearch').value.trim().toLowerCase();
+        const bookingDate = byId('filterBookingDate').value;
+        const status = byId('filterStatus').value;
+        const filtered = officeRecords.filter((record) => {
+          if (bookingDate && record.dateBooking !== bookingDate) return false;
+          if (status !== 'ALL' && record.status !== status) return false;
+          if (!query) return true;
+          return [
+            record.serialNumber,
+            record.recordId,
+            record.location,
+            record.bookingType,
+            record.bookingPersonName,
+            record.shipperName,
+            record.consigneeName,
+            record.quickshipNo,
+            record.totalWeight,
+            record.actualDimension,
+            record.modeOfPayment,
+            record.remarks,
+            record.shipperKycStatus,
+            record.consigneeKycStatus,
+            record.kycEmailStatus,
+          ].join(' ').toLowerCase().includes(query);
+        });
+
+        renderTable(filtered);
+        byId('recordCount').textContent = `${filtered.length} of ${officeRecords.length} records`;
+      }
+
+      function renderTable(records) {
+        const body = byId('officeTableBody');
+        body.innerHTML = '';
+        if (!records.length) {
+          const row = document.createElement('tr');
+          row.className = 'empty-row';
+          const cell = document.createElement('td');
+          cell.colSpan = 23;
+          cell.textContent = 'No bookings match the selected filters.';
+          row.appendChild(cell);
+          body.appendChild(row);
+          return;
+        }
+
+        records.forEach((record) => {
+          const row = document.createElement('tr');
+          [
+            record.serialNumber,
+            record.location,
+            record.dateBooking,
+            record.bookingType || '—',
+            record.bookingPersonName,
+            record.shipperName,
+            record.consigneeName,
+            record.noOfBoxes,
+            record.actualWeight,
+            record.quickshipNo || '—',
+            record.chargeableWeight || '—',
+            record.totalWeight || '—',
+            record.actualDimension || '—',
+            record.amountCollected || '—',
+            record.modeOfPayment || '—',
+            record.typeOfShipment || '—',
+            record.serviceType || '—',
+            record.remarks || '—',
+          ].forEach((value) => row.appendChild(createTableCell(value)));
+
+          row.appendChild(createKycCell(record.shipperKycStatus));
+          row.appendChild(createKycCell(record.consigneeKycStatus));
+
+          const statusCell = document.createElement('td');
+          const badge = document.createElement('span');
+          badge.className = `status-badge${record.status === 'Completed' ? ' complete' : ''}`;
+          badge.textContent = record.status === 'Completed' ? 'Completed' : 'Pending';
+          statusCell.appendChild(badge);
+          row.appendChild(statusCell);
+          row.appendChild(createTableCell(record.submittedAt));
+
+          const actionCell = document.createElement('td');
+          const edit = document.createElement('button');
+          edit.type = 'button';
+          edit.className = 'edit-button';
+          edit.textContent = 'Edit';
+          edit.addEventListener('click', () => openRecord(record.recordId));
+          actionCell.appendChild(edit);
+          row.appendChild(actionCell);
+          body.appendChild(row);
+        });
+      }
+
+      function createTableCell(value) {
+        const cell = document.createElement('td');
+        cell.textContent = value == null || value === '' ? '—' : value;
+        return cell;
+      }
+
+      function createKycCell(status) {
+        const cell = document.createElement('td');
+        const badge = document.createElement('span');
+        const normalized = status || 'Pending';
+        badge.className = `kyc-badge${normalized === 'Submitted' ? ' submitted' : ''}`;
+        badge.textContent = normalized;
+        cell.appendChild(badge);
+        return cell;
+      }
+
+      function setTableLoading(message) {
+        const body = byId('officeTableBody');
+        body.innerHTML = '';
+        const row = document.createElement('tr');
+        row.className = 'empty-row';
+        const cell = document.createElement('td');
+        cell.colSpan = 23;
+        cell.textContent = message;
+        row.appendChild(cell);
+        body.appendChild(row);
+      }
+
+      function clearOfficeFilters() {
+        byId('filterBookingDate').value = '';
+        byId('queueSearch').value = '';
+        byId('filterStatus').value = 'ALL';
+        applyOfficeFilters();
+      }
+
+      async function openRecord(recordId) {
+        selectedRecordId = recordId;
+        byId('recordModal').classList.remove('hidden');
+        byId('recordLoading').textContent = 'Loading booking…';
+        byId('recordLoading').classList.remove('hidden');
+        byId('recordEditor').classList.add('hidden');
+        document.body.classList.add('modal-open');
+        try {
+          const record = await callServer('getOfficeRecord', officeAccessCode, recordId);
+          fillRecord(record);
+          byId('recordLoading').classList.add('hidden');
+          byId('recordEditor').classList.remove('hidden');
+        } catch (error) {
+          byId('recordLoading').textContent = error.message;
+        }
+      }
+
+      function closeRecordModal() {
+        byId('recordModal').classList.add('hidden');
+        document.body.classList.remove('modal-open');
+      }
+
+      function fillRecord(record) {
+        byId('recordSerial').textContent = `SNo: ${record.serialNumber}`;
+        byId('recordIdText').textContent = `Reference: ${record.recordId}`;
+        byId('recordStatus').textContent = `Status: ${record.status}`;
+        byId('officeRecordId').value = record.recordId;
+
+        const readFields = {
+          readLocation: 'location',
+          readDateBooking: 'dateBooking',
+          readTimeOfBooking: 'timeOfBooking',
+          readBookingPersonName: 'bookingPersonName',
+          readBookingType: 'bookingType',
+          readShipperName: 'shipperName',
+          readShipperPhone: 'shipperPhone',
+          readShipperAddress: 'shipperAddress',
+          readShipperEmail: 'shipperEmail',
+          readConsigneeName: 'consigneeName',
+          readConsigneePhone: 'consigneePhone',
+          readConsigneeAddress: 'consigneeAddress',
+          readConsigneeEmail: 'consigneeEmail',
+          readNoOfBoxes: 'noOfBoxes',
+          readActualWeight: 'actualWeight',
+          readBoxDimension: 'boxDimension',
+          readShipperKycStatus: 'shipperKycStatus',
+          readConsigneeKycStatus: 'consigneeKycStatus',
+          readKycEmailStatus: 'kycEmailStatus',
+        };
+        Object.entries(readFields).forEach(([elementId, key]) => { byId(elementId).value = record[key] || ''; });
+        byId('readShipmentDetails').value = formatShipmentDetails(record.shipmentDetails);
+
+        ['quickshipNo', 'chargeableWeight', 'totalWeight', 'actualDimension', 'amountCollected', 'modeOfPayment', 'typeOfShipment', 'serviceType', 'remarks']
+          .forEach((key) => { byId(key).value = record[key] || ''; });
+        setMessage('officeMessage', '', '');
+      }
+
+      function formatShipmentDetails(rawValue) {
+        if (!rawValue) return '';
+        try {
+          const shipments = JSON.parse(rawValue);
+          if (!Array.isArray(shipments)) return rawValue;
+          return shipments.map((shipment, index) => [
+            `Shipment ${index + 1}`,
+            `Boxes: ${shipment.noOfBoxes}`,
+            `Actual Weight: ${shipment.actualWeight}`,
+            `Dimension & Description: ${shipment.boxDimension}`,
+          ].join('\n')).join('\n\n');
+        } catch (error) {
+          return rawValue;
+        }
+      }
+
+      async function submitOfficeForm(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const button = byId('officeSave');
+        setMessage('officeMessage', '', '');
+        setBusy(button, true, 'Saving…');
+        try {
+          const result = await callServer('saveOfficeFields', officeAccessCode, formObject(form));
+          setMessage('officeMessage', `Westwood office details saved. Status: ${result.status}.`, 'success');
+          byId('recordStatus').textContent = `Status: ${result.status}`;
+          await loadOfficeQueue();
+        } catch (error) {
+          setMessage('officeMessage', error.message, 'error');
+        } finally {
+          setBusy(button, false, 'Save office details');
+        }
+      }
+
+      function setBusy(button, busy, label) {
+        button.disabled = busy;
+        button.textContent = label;
+      }
+
+      function setMessage(id, text, type) {
+        const box = byId(id);
+        box.textContent = text;
+        box.className = `message${text ? ` show ${type}` : ''}`;
+      }
+    </script>
+  </body>
 </html>
